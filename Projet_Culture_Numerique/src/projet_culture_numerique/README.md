@@ -13,3 +13,8 @@ Projet de programmation suivi avec Git et GitHub.
 
 ## Technologies utilisées
 Java, NetBeans, Git, GitHub
+
+## Lancer le projet
+1. Cloner le dépôt
+2. Ouvrir le projet Pendu dans NetBeans (File > Open Project)
+3. Appuyer sur F6 (Run Project) ou lancer Pendu.JAVA
