@@ -42,7 +42,10 @@ public class Partie {
                 continue;
             }
             char c = saisie.charAt(0);
-            lettres.add(c);
+            if (!lettres.add(c)) {
+                System.out.println("Lettre deja proposee.");
+                continue;
+            }
             if (mot.indexOf(c) < 0) {
                 erreurs++;
                 System.out.println("Rate ! Essais restants : " + (MAX - erreurs));
