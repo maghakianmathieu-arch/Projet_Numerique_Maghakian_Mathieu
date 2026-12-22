@@ -6,6 +6,8 @@ import java.util.Scanner;
 public class Partie {
     private final String mot;
     private final HashSet<Character> lettres = new HashSet<>();
+    private int erreurs = 0;
+    private static final int MAX = 6;
 
     public Partie(String mot) {
         this.mot = mot.toUpperCase();
@@ -30,7 +32,8 @@ public class Partie {
 
     // Renvoie true si le joueur gagne
     public boolean jouer(Scanner sc) {
-        while (!estTrouve()) {
+        while (!estTrouve() && erreurs < MAX) {
+            dessiner();
             System.out.println(motCache());
             System.out.print("Lettre : ");
             String saisie = sc.nextLine().trim().toUpperCase();
@@ -40,8 +43,21 @@ public class Partie {
             }
             char c = saisie.charAt(0);
             lettres.add(c);
+            if (mot.indexOf(c) < 0) {
+                erreurs++;
+                System.out.println("Rate ! Essais restants : " + (MAX - erreurs));
+            }
         }
-        System.out.println("Trouve : " + mot);
+        dessiner();
+        System.out.println((estTrouve() ? "Gagne ! " : "Perdu ! ") + "Le mot etait " + mot);
         return estTrouve();
+    }
+
+    private void dessiner() {
+        System.out.println(" +---+");
+        System.out.println(" |   " + (erreurs > 0 ? "O" : ""));
+        System.out.println(" |  " + (erreurs > 2 ? "/" : " ") + (erreurs > 1 ? "|" : "") + (erreurs > 3 ? "\\" : ""));
+        System.out.println(" |  " + (erreurs > 4 ? "/ " : "  ") + (erreurs > 5 ? "\\" : ""));
+        System.out.println("===");
     }
 }
