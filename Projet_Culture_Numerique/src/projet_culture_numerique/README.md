@@ -9,6 +9,7 @@ Projet de programmation suivi avec Git et GitHub.
 
 ## Fonctionnalités réalisées
 - Affichage du mot caché
+- Saisie des lettres par le joueur
 
 ## Technologies utilisées
 Java, NetBeans, Git, GitHub

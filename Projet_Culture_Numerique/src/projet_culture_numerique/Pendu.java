@@ -1,8 +1,10 @@
 package projet_culture_numerique;
 
+import java.util.Scanner;
+
 public class Pendu {
     public static void main(String[] args) {
-        Partie partie = new Partie("ordinateur");
-        System.out.println(partie.motCache());
+        Scanner sc = new Scanner(System.in);
+        new Partie("ordinateur").jouer(sc);
     }
 }
